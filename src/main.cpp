@@ -141,9 +141,9 @@ int main() {
 	VertexArray VAO = VertexArray();
 	const VertexBuffer VBO = VertexBuffer(vertices, sizeof(vertices));
 	//const IndexBuffer EBO = IndexBuffer(indices, sizeof(indices) / sizeof(unsigned int));
-	VAO.bind();
 	VAO.addBuffer(&VBO);
 	//VAO.addIndexes(&EBO);
+	VAO.setupBind();
 	GLCall(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0));
 	GLCall(glEnableVertexAttribArray(0));
 
@@ -156,11 +156,12 @@ int main() {
 
 
 	VertexArray lightVAO = VertexArray();
-	lightVAO.bind();
 	lightVAO.addBuffer(&VBO);
 	//VAO.addIndexes(&EBO);
+	lightVAO.setupBind();
 	GLCall(glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0));
 	GLCall(glEnableVertexAttribArray(0));
+
 
 	GLCall(glBindVertexArray(0));
 	GLCall(glBindBuffer(GL_ARRAY_BUFFER, 0));

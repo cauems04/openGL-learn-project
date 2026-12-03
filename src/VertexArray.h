@@ -14,6 +14,7 @@ public:
 	VertexArray();
 	~VertexArray();
 
+	void setupBind() const;
 	void bind() const;
 	//void unbind() const;
 
