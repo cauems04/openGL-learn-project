@@ -19,7 +19,7 @@ static void processInput(GLFWwindow* window, CameraView& cameraView);
 static void mouseCallback(GLFWwindow* window, double xpos, double ypos);
 static void scrollCallback(GLFWwindow* window, double xoffset, double yoffset);
 
-double lastX = 00; double lastY = 00;
+double lastX = 00; double lastY = 00;  
 static bool firstMouse = true;
 
 float deltaTime = 0.0f;
@@ -33,7 +33,7 @@ int main() {
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-	GLFWwindow* window = glfwCreateWindow(800, 600, "Learn OpenGL", NULL, NULL);
+	GLFWwindow* window = glfwCreateWindow(1280, 720, "Learn OpenGL", NULL, NULL);
 
 	if (window == NULL) {
 		std::cout << "Failed to create a window";
@@ -57,7 +57,7 @@ int main() {
 		return -1;
 	}
 
-	glViewport(0, 0, 800, 600);
+	glViewport(0, 0, 1280, 720);
 	glEnable(GL_DEPTH_TEST);
 
 	// Textures
@@ -240,7 +240,7 @@ int main() {
 		VAO.bind();
 
 		glm::mat4 view = cameraView.getViewMatrix();
-		glm::mat4 projection = glm::perspective(glm::radians(fov), 800.0f / 600.0f, 0.1f, 100.0f);
+		glm::mat4 projection = glm::perspective(glm::radians(fov), 1280.0f / 720.0f, 0.1f, 100.0f);
 		
 		shaderProgram.use();
 		shaderProgram.setVec3("dirLight.direction", glm::vec3(view * glm::vec4(1.0f, 1.0f, 1.0f, 0.0f)));
@@ -356,3 +356,4 @@ static void scrollCallback(GLFWwindow* window, double xoffset, double yoffset) {
 		fov = 45.0f;
 	}
 };
+ 

@@ -32,6 +32,6 @@ public:
 
 private:
 	void createShaderProgram(const ShaderSource& shaderSource);
-	void compileShader(unsigned int shaderProgram, GLenum type, const char* shaderSource) const;
+	void compileShader(GLenum type, const char* shaderSource) const;
 	ShaderSource parseShader(const char* filePath) const;
 };

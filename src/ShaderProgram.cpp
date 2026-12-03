@@ -22,21 +22,18 @@ unsigned int ShaderProgram::getId() const {
 
 void ShaderProgram::createShaderProgram(const ShaderSource& shaderSource) {
 
-	unsigned int shaderProgram = glCreateProgram();
+	m_Renderer_id = glCreateProgram();
 
-	compileShader(shaderProgram, GL_VERTEX_SHADER, shaderSource.vertexShader.c_str());
-	compileShader(shaderProgram, GL_FRAGMENT_SHADER, shaderSource.fragmentShader.c_str());
+	compileShader(GL_VERTEX_SHADER, shaderSource.vertexShader.c_str());
+	compileShader(GL_FRAGMENT_SHADER, shaderSource.fragmentShader.c_str());
 
-	GLCall(glLinkProgram(shaderProgram));
-
-	m_Renderer_id = shaderProgram;
+	GLCall(glLinkProgram(m_Renderer_id));
 }
 
-void ShaderProgram::compileShader(unsigned int shaderProgram, GLenum type, const char* shaderSource) const {
+void ShaderProgram::compileShader(GLenum type, const char* shaderSource) const {
 
 	unsigned int shader = glCreateShader(type);
-	const char* source = shaderSource;
-	GLCall(glShaderSource(shader, 1, &source, NULL));
+	GLCall(glShaderSource(shader, 1, &shaderSource, NULL));
 	GLCall(glCompileShader(shader));
 
 	int success;
@@ -47,7 +44,7 @@ void ShaderProgram::compileShader(unsigned int shaderProgram, GLenum type, const
 		std::cout << "COMPILATION ERROR (" << (type == GL_VERTEX_SHADER ? "vertex" : "fragment") << "): " << infoLog << std::endl;
 	}
 
-	GLCall(glAttachShader(shaderProgram, shader));
+	GLCall(glAttachShader(m_Renderer_id, shader));
 
 	GLCall(glDeleteShader(shader));
 }
