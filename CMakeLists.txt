@@ -30,7 +30,12 @@ set(FONTES
 add_executable(opengl_learn_project ${FONTES})
 
 # 5. Linka as bibliotecas usando o nome correto do alvo
-target_link_libraries(opengl_learn_project glfw opengl32)
+target_link_libraries(
+    opengl_learn_project 
+    glfw 
+    opengl32
+    "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/assimp/lib/assimp-vc145-mtd.lib"
+)
 
 target_compile_definitions(opengl_learn_project PRIVATE 
     SHADER_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/res/shaders/"
@@ -46,9 +51,8 @@ target_sources(opengl_learn_project PRIVATE ${SHADER_FILES})
 
 # 3. Força a cópia ANTES do executável rodar, checando os arquivos um por um
 add_custom_command(
-    TARGET opengl_learn_project PRE_LINK
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-    "${CMAKE_CURRENT_SOURCE_DIR}/src/res"
-    "$<TARGET_FILE_DIR:opengl_learn_project>/res"
-    COMMENT "Atualizando Shaders na pasta de build..."
+    TARGET opengl_learn_project POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/assimp/bin/assimp-vc145-mtd.dll"
+    $<TARGET_FILE_DIR:opengl_learn_project>
 )

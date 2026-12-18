@@ -167,6 +167,7 @@ int main() {
 	GLCall(glBindBuffer(GL_ARRAY_BUFFER, 0));
 	//GLCall(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0));
 
+
 	// Model translation vectors
 	glm::vec3 cubePositions[] = {
 	glm::vec3(0.0f,  0.0f,  0.0f),

@@ -12,9 +12,9 @@ public:
 	~IndexBuffer();
 
 	unsigned int get_id() const;
+	int getCount() const;
 
 	void bind() const;
 	void unbind() const;
 
-	int getCount() const;
 };

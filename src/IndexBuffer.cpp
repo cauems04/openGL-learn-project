@@ -14,6 +14,10 @@ unsigned int IndexBuffer::get_id() const {
 	return m_Renderer_id;
 }
 
+int IndexBuffer::getCount() const {
+	return m_Count;
+};
+
 void IndexBuffer::bind() const {
 	GLCall(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_Renderer_id));
 }
@@ -21,7 +25,3 @@ void IndexBuffer::bind() const {
 void IndexBuffer::unbind() const {
 	GLCall(glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0));
 }
-
-int IndexBuffer::getCount() const {
-	return m_Count;
-};
